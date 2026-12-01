@@ -668,15 +668,25 @@ const init = () => {
   initNewsletterModal();
 };
 
-const BN_TARGET_DATE = new Date('2026-11-30T23:59:59-03:00').getTime();
+const BRT_OFFSET_MS = 3 * 60 * 60 * 1000;
 
-const isBlackNovemberActive = () => Date.now() < BN_TARGET_DATE;
+const getBlackNovemberWindow = (nowMs = Date.now()) => {
+  const brt = new Date(nowMs - BRT_OFFSET_MS);
+  const year = brt.getUTCFullYear();
+  const isNovember = brt.getUTCMonth() === 10; // 0 = Jan, 10 = Nov
+  // 01/12 00:00:00-03:00 === 01/12 03:00:00Z (fim exato de 30/11 23:59:59-03:00)
+  const endMs = Date.UTC(year, 11, 1, 3, 0, 0, 0);
+  return { active: isNovember && nowMs < endMs, endMs };
+};
+
+const isBlackNovemberActive = (nowMs = Date.now()) => getBlackNovemberWindow(nowMs).active;
 
 const initBlackNovemberModal = () => {
   const modal = document.getElementById('black-november-modal');
   if (!modal) return;
 
-  if (!isBlackNovemberActive()) {
+  const { active, endMs } = getBlackNovemberWindow();
+  if (!active) {
     modal.remove();
     return;
   }
@@ -691,7 +701,7 @@ const initBlackNovemberModal = () => {
   let timerInterval = null;
 
   const updateCountdown = () => {
-    const diff = BN_TARGET_DATE - Date.now();
+    const diff = endMs - Date.now();
     if (diff <= 0) {
       if (timerInterval) clearInterval(timerInterval);
       if (modal.open) modal.close();
