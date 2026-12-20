@@ -1,0 +1,41 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:treinamento.robsoncassiano.software:resource:llms",
+      "displayName": "Descomplica Dev na Gringa - llms.txt",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://treinamento.robsoncassiano.software/llms.txt",
+      "description": "Resumo em Markdown do treinamento Descomplica Dev na Gringa: proposta, conteúdo e links principais.",
+      "representativeQueries": [
+        "o que é o Descomplica Dev na Gringa",
+        "como funciona o treinamento para dev ir para o exterior"
+      ],
+      "tags": ["treinamento", "carreira", "dev", "gringa"]
+    },
+    {
+      "identifier": "urn:air:treinamento.robsoncassiano.software:resource:llms-en",
+      "displayName": "Descomplica Dev na Gringa - llms-en.txt",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://treinamento.robsoncassiano.software/llms-en.txt",
+      "description": "English Markdown summary of the Descomplica Dev na Gringa training program.",
+      "representativeQueries": [
+        "what is Descomplica Dev na Gringa",
+        "how can Brazilian developers work remotely for US companies"
+      ],
+      "tags": ["training", "career", "dev", "remote"]
+    },
+    {
+      "identifier": "urn:air:treinamento.robsoncassiano.software:resource:home-md",
+      "displayName": "Homepage (Markdown)",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://treinamento.robsoncassiano.software/index.md",
+      "description": "Conteúdo da página inicial em Markdown, com oferta do programa e artigos comparativos.",
+      "representativeQueries": [
+        "quanto ganha um dev no exterior",
+        "contrato direto PJ vs agência de outsourcing"
+      ],
+      "tags": ["markdown", "conteudo", "artigos"]
+    }
+  ]
+}

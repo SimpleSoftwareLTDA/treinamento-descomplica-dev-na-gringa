@@ -4,41 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Analytics & Telemetry (Lazy loaded on interaction or idle after page load) -->
-  <script>
-    function initTelemetry() {
-      if (window._telemetryInitialized) return;
-      window._telemetryInitialized = true;
-
-      // Remove interaction triggers
-      ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(evt => {
-        window.removeEventListener(evt, initTelemetry, { passive: true });
-      });
-
-      // Google tag (gtag.js)
-      const gtmScript = document.createElement('script');
-      gtmScript.async = true;
-      gtmScript.src = "https://www.googletagmanager.com/gtag/js?id=AW-11393873188";
-      document.head.appendChild(gtmScript);
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'AW-11393873188');
-    }
-
-    // Trigger on user interaction or idle after full page load
-    ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(evt => {
-      window.addEventListener(evt, initTelemetry, { once: true, passive: true });
-    });
-    window.addEventListener('load', () => {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(initTelemetry, { timeout: 4000 });
-      } else {
-        setTimeout(initTelemetry, 3500);
-      }
-    });
-  </script>
 
   <!-- Favicons -->
   <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
@@ -58,6 +23,8 @@
 
   <meta name="referrer" content="no-referrer-when-downgrade">
   <link rel="canonical" href="https://treinamento.robsoncassiano.software/">
+<link rel="ard" href="/.well-known/ard.json">
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="alternate" hreflang="pt" href="https://treinamento.robsoncassiano.software/" />
   <link rel="alternate" hreflang="pt-BR" href="https://treinamento.robsoncassiano.software/" />
   <link rel="alternate" hreflang="en" href="https://treinamento.robsoncassiano.software/en" />
