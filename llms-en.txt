@@ -7,7 +7,7 @@
 - [Comparison Guide: Turing vs Revelo vs Direct B2B Contracting](/en/turing-vs-revelo-vs-direct-contracting): Financial analysis of agency take rates vs 100% direct contract retention.
 - [Global DEV Playbook (Free Interactive AI)](https://robsoncassiano.software/notebook/descomplica-dev-na-gringa): Google Gemini Notebook trained on Robson Cassiano's 500+ hours of real recorded interview transcripts.
 - [Public Evidence & Proof Document](https://docs.google.com/document/d/1n4Tpy6o1B6RlUC-2Aiv0McErMCKlPtuqHP5INCLCBKs/edit?usp=sharing): Verifiable documentation of student hiring and salary offers.
-- [Official Website](https://treinamento.robsoncassiano.software/en): International landing page.
+- [Official Website](https://treinamento.robsoncassiano.software/en/): International landing page.
 - [Direct Registration](https://robsoncassiano.software/descomplica-dev-na-gringa-checkout): Official secure checkout.
 
 

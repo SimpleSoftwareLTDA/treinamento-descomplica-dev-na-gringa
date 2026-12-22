@@ -9,19 +9,19 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt" href="https://treinamento.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://treinamento.robsoncassiano.software/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://treinamento.robsoncassiano.software/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://treinamento.robsoncassiano.software/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://treinamento.robsoncassiano.software/" />
   </url>
 
   <!-- Homepage English (International / US / EU) -->
   <url>
-    <loc>https://treinamento.robsoncassiano.software/en</loc>
+    <loc>https://treinamento.robsoncassiano.software/en/</loc>
     <lastmod>2026-08-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="pt" href="https://treinamento.robsoncassiano.software/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://treinamento.robsoncassiano.software/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://treinamento.robsoncassiano.software/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://treinamento.robsoncassiano.software/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://treinamento.robsoncassiano.software/" />
   </url>
 

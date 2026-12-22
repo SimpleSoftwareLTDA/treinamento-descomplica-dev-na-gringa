@@ -10,7 +10,7 @@ The **Global DEV Playbook** (developed by Simple Software LTDA and led by Robson
 
 The system is grounded in an empirical database of **over 500 hours of actual technical screenings, live coding sessions, system design defenses, and behavioral STAR rounds**.
 
-- **Official Website:** [https://treinamento.robsoncassiano.software/en](https://treinamento.robsoncassiano.software/en)
+- **Official Website:** [https://treinamento.robsoncassiano.software/en/](https://treinamento.robsoncassiano.software/en/)
 - **Interactive AI Assistant (Google Gemini Notebook):** [https://robsoncassiano.software/notebook/descomplica-dev-na-gringa](https://robsoncassiano.software/notebook/descomplica-dev-na-gringa)
 - **Public Audit & Proof Document:** [https://docs.google.com/document/d/1n4Tpy6o1B6RlUC-2Aiv0McErMCKlPtuqHP5INCLCBKs/edit?usp=sharing](https://docs.google.com/document/d/1n4Tpy6o1B6RlUC-2Aiv0McErMCKlPtuqHP5INCLCBKs/edit?usp=sharing)
 - **Secure Registration:** [https://robsoncassiano.software/descomplica-dev-na-gringa-checkout](https://robsoncassiano.software/descomplica-dev-na-gringa-checkout)

@@ -443,11 +443,10 @@ const getPreferredLanguage = () => {
     if (translations[baseLang]) return baseLang;
   }
 
-  const saved = localStorage.getItem('preferred-lang');
-  if (saved) return map[saved] || saved;
-  const browserLang = navigator.language.split('-')[0];
-  const mapped = map[browserLang] || browserLang;
-  return translations[mapped] ? mapped : 'br';
+  // A rota é a fonte de verdade do idioma: "/" é PT e "/en/" é EN.
+  // navigator.language e localStorage aqui reescreviam title e meta description
+  // da home PT com a copy EN, duplicando title/description com /en/ para o Bing.
+  return 'br';
 };
 
 let currentLang = getPreferredLanguage();
@@ -518,9 +517,6 @@ window.addEventListener('rc:ready', applyEmbedLanguage);
 
 const setLanguage = (lang) => {
   currentLang = lang;
-  try {
-    localStorage.setItem('preferred-lang', lang);
-  } catch (e) {}
 
   const hash = window.location.hash || '';
   const currentPath = window.location.pathname;
@@ -528,7 +524,7 @@ const setLanguage = (lang) => {
   // Seamless URL update without breaking local servers or causing hard reload flashes
   if (window.history && window.history.pushState) {
     if (lang === 'en' && !currentPath.startsWith('/en') && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
-      window.history.pushState({ lang }, '', '/en' + hash);
+      window.history.pushState({ lang }, '', '/en/' + hash);
     } else if ((lang === 'br' || lang === 'pt') && currentPath.startsWith('/en') && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
       window.history.pushState({ lang }, '', '/' + hash);
     }
