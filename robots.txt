@@ -11,6 +11,8 @@ Content-Signal: ai-train=yes, search=yes, ai-input=yes
 # Explicitly disallow admin or build folders if they ever appear (defensive)
 Disallow: /admin/
 Disallow: /build/
+Disallow: /4od3/
+Disallow: /cdn-cgi/zaraz/
 
 # Hints for crawlers
 Sitemap: https://treinamento.robsoncassiano.software/sitemap.xml
