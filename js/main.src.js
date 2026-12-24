@@ -11,7 +11,7 @@ const translations = {
     "nav-faq": "FAQ",
     "nav-cta": "Garantir Vaga",
     "hero-badge": "Dados, Evidências e o Gabarito de 5 Anos de Entrevistas Reais.",
-    "hero-title": "Transforme Seu Código em <br /><span class='text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600'>Salários de $5k a $10k USD</span>",
+    "hero-title": "Trabalhe como Dev na Gringa e Ganhe <br /><span class='text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600'>R$ 27.000+ por Mês ($5k a $10k USD)</span>",
     "hero-subtitle": "Chega de mandar centenas de currículos no escuro ou travar no inglês técnico. Tenha acesso ao <strong>único acervo com +500 horas de entrevistas reais gravadas e dissecadas</strong> que ensina exatamente o que falar para ser contratado nos EUA e Europa.",
     "hero-cta-primary": "Quero Meu Código em Moeda Forte",
     "hero-cta-secondary": "Ver Provas e Gravações Reais",
@@ -50,7 +50,7 @@ const translations = {
     "proof-footer": "Dados extraídos do <a href='https://docs.google.com/document/d/1n4Tpy6o1B6RlUC-2Aiv0McErMCKlPtuqHP5INCLCBKs/edit?usp=sharing' target='_blank' class='text-cyan-600 hover:text-cyan-400 underline'>documento público de validação de resultados</a>",
     "mentor-title": "Quem Vai Guiar Seus Próximos Passos?",
     "mentor-p1": "Sou <a href='https://eu.robsoncassiano.software/' target='_blank' rel='noopener noreferrer' class='text-cyan-400 hover:text-cyan-300 transition-colors'><strong>Robson Cassiano</strong></a>. Atualmente Software Engineer na <b>Epic Games</b>, ex-BTG Pactual, Founder da Simple Software e Professor de Inglês certificado por Cambridge (CELTA).",
-    "mentor-p2": "Eu vivo exatamente o que ensino. Trabalho diariamente com equipes globais nos EUA e Europa, recebendo em moeda forte. Criei o Descomplica DEV Na Gringa porque cansei de ver engenheiros brilhantes no Brasil trabalhando o dobro para receber um quinto do que merecem.",
+    "mentor-p2": "Eu vivo exatamente o que ensino e provo na prática: dentro do treinamento você assiste às <strong>minhas próprias entrevistas reais, gravadas sem cortes</strong>, onde eu mesmo passo nos processos seletivos internacionais. Criei o Descomplica DEV Na Gringa porque cansei de ver engenheiros brilhantes no Brasil trabalhando o dobro para receber um quinto do que merecem.",
     "mentor-tag-1": "DEV desde 2018",
     "mentor-tag-2": "CELTA Cambridge",
     "mentor-tag-3": "Founder Simple Software",
@@ -247,7 +247,7 @@ const translations = {
     "proof-footer": "Data extracted from the <a href='https://docs.google.com/document/d/1n4Tpy6o1B6RlUC-2Aiv0McErMCKlPtuqHP5INCLCBKs/edit?usp=sharing' target='_blank' class='text-cyan-600 hover:text-cyan-400 underline'>public results verification document</a>",
     "mentor-title": "Who Is Guiding Your Journey?",
     "mentor-p1": "I am <a href='https://eu.robsoncassiano.software/' target='_blank' rel='noopener noreferrer' class='text-cyan-400 hover:text-cyan-300 transition-colors'><strong>Robson Cassiano</strong></a>. Currently Software Engineer at <b>Epic Games</b>, ex-BTG Pactual, Founder of Simple Software, and Cambridge certified English Teacher (CELTA).",
-    "mentor-p2": "I live and breathe what I teach. I collaborate daily with global teams in the US and Europe, earning in strong currency. I built this program because I was tired of watching brilliant engineers work twice as hard for a fraction of what they deserve.",
+    "mentor-p2": "I live and breathe what I teach, and I prove it in practice: inside the training you watch <strong>my own real interviews, recorded uncut from start to finish</strong>, where I personally pass international hiring processes. I built this program because I was tired of watching brilliant engineers work twice as hard for a fraction of what they deserve.",
     "mentor-tag-1": "DEV since 2018",
     "mentor-tag-2": "CELTA Cambridge",
     "mentor-tag-3": "Founder Simple Software",
@@ -537,23 +537,64 @@ const setLanguage = (lang) => {
 
 
 // Analytics Event Helper
+const posthogCalculatorInputs = new Set();
+
+const captureInPostHog = (eventName, eventParams) => {
+  // O input dispara a cada tecla: no PostHog conta uma vez por campo e por carregamento.
+  if (eventName === 'calculator_interaction') {
+    if (posthogCalculatorInputs.has(eventParams.input)) return;
+    posthogCalculatorInputs.add(eventParams.input);
+  }
+  window.posthog?.capture(eventName, eventParams);
+};
+
 const trackEvent = (eventName, eventParams = {}) => {
   try {
+    captureInPostHog(eventName, eventParams);
     if (typeof window.clarity === 'function') {
       window.clarity('event', eventName);
     }
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventParams);
     }
+    if (window.zaraz && typeof window.zaraz.track === 'function') {
+      window.zaraz.track(eventName, eventParams);
+    }
   } catch (err) {
-    console.debug('Analytics event error:', err);
+    window.__rcLog?.('warn', 'analytics_event_error', {
+      error: err instanceof Error ? err.name : 'UnknownError',
+    });
   }
+};
+
+const forwardAdsParamsToCheckout = () => {
+  const incoming = new URLSearchParams(window.location.search);
+  const trackedKeys = ['gclid', 'wbraid', 'gbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  const toForward = new URLSearchParams();
+  trackedKeys.forEach((key) => {
+    const val = incoming.get(key);
+    if (val) toForward.set(key, val);
+  });
+  if ([...toForward.keys()].length === 0) return;
+
+  document.querySelectorAll('a[href*="descomplica-dev-na-gringa-checkout"]').forEach((link) => {
+    try {
+      const url = new URL(link.href);
+      toForward.forEach((val, key) => {
+        if (!url.searchParams.has(key)) url.searchParams.set(key, val);
+      });
+      link.href = url.toString();
+    } catch (_) {
+      // ignore invalid URLs
+    }
+  });
 };
 
 // Initialize
 const init = () => {
   document.body.classList.add('loaded');
   updateContent(currentLang);
+  forwardAdsParamsToCheckout();
 
   // Scroll Reveal Observer
   const revealObserver = new IntersectionObserver((entries) => {

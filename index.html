@@ -278,16 +278,27 @@
     ]
   }
   </script>
-<script type="text/javascript">
-    // Clarity: apenas em produção (treinamento.robsoncassiano.software)
-    if (["treinamento.robsoncassiano.software", "www.treinamento.robsoncassiano.software"].includes(window.location.hostname)) {
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "y7jfg9u54c");
-    }
-</script>
+  <script src="/js/posthog-setup.js"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_qDvkacrQ3Bt2DyXGGMhqsZ4NUxy4bYQdPFsHLxQthdCs', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        capture_exceptions: true,
+        before_send: window.__rcBeforeSend,
+        enable_recording_console_log: false,
+        session_recording: {
+            maskAllInputs: true,
+            maskCapturedNetworkRequestFn: window.__rcMaskNetworkRequest,
+        },
+        logs: {
+            serviceName: 'descomplica-dev-na-gringa-web',
+            environment: location.hostname.endsWith('.pages.dev') ? 'preview' : 'production',
+            serviceVersion: '1.0.0',
+            beforeSend: window.__rcLogBeforeSend,
+        },
+    })
+  </script>
 </head>
 
 <body class="antialiased selection:bg-[#dfb15b] selection:text-[#08080a]">
@@ -388,16 +399,16 @@
           <span data-i18n="hero-badge" class="text-cyan-400 font-semibold tracking-wide text-xs sm:text-sm uppercase">Dados, Evidências e o Gabarito de 5 Anos de Entrevistas Reais.</span>
         </div>
         <h1 data-i18n="hero-title" class="text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-[1.1]">
-          Transforme Seu Código em <br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Salários de $5k a $10k USD</span>
+          Trabalhe como Dev na Gringa e Ganhe <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">R$ 27.000+ por Mês ($5k a $10k USD)</span>
         </h1>
         <p data-i18n="hero-subtitle"
           class="text-lg md:text-2xl text-slate-400 mb-10 max-w-3xl mx-auto font-light leading-relaxed">
           Chega de mandar centenas de currículos no escuro ou travar no inglês técnico. Tenha acesso ao <strong>único acervo com +500 horas de entrevistas reais gravadas e dissecadas</strong> que ensina exatamente o que falar para ser contratado nos EUA e Europa.
         </p>
         <div class="flex flex-col md:flex-row justify-center gap-4">
-          <a href="https://robsoncassiano.software/descomplica-dev-na-gringa-checkout" data-i18n="hero-cta-primary" data-i18n-href="cta-link"
-            target="_blank" class="btn-glow px-8 py-4 text-lg shadow-xl shadow-blue-500/20 font-bold text-slate-950">
+          <a href="#oferta" data-i18n="hero-cta-primary"
+            class="btn-glow px-8 py-4 text-lg shadow-xl shadow-blue-500/20 font-bold text-slate-950">
             Quero Meu Código em Moeda Forte
           </a>
           <a href="#provas" data-i18n="hero-cta-secondary"
@@ -637,7 +648,7 @@
               Professor de Inglês certificado por Cambridge (CELTA).
             </p>
             <p data-i18n="mentor-p2" class="text-slate-400 mb-8 leading-relaxed">
-              Eu vivo exatamente o que ensino. Trabalho diariamente com equipes globais nos EUA e Europa, recebendo em moeda forte. Criei o Descomplica DEV Na Gringa porque cansei de ver engenheiros brilhantes no Brasil trabalhando o dobro para receber um quinto do que merecem.
+              Eu vivo exatamente o que ensino e provo na prática: dentro do treinamento você assiste às <strong>minhas próprias entrevistas reais, gravadas sem cortes</strong>, onde eu mesmo passo nos processos seletivos internacionais. Criei o Descomplica DEV Na Gringa porque cansei de ver engenheiros brilhantes no Brasil trabalhando o dobro para receber um quinto do que merecem.
             </p>
             <div class="flex flex-wrap gap-3">
               <span data-i18n="mentor-tag-1"
@@ -834,6 +845,7 @@
                   <span class="text-4xl md:text-5xl font-black text-white text-gradient" data-i18n="pricing-installment">R$ 99,50</span>
                 </div>
                 <p class="text-slate-400 text-xs mt-1" data-i18n="pricing-cash">ou R$ 997 à vista no Pix/Cartão</p>
+                <p class="text-cyan-300/90 text-xs mt-3 max-w-sm mx-auto leading-relaxed">Treinamento direto ao ponto com +500h de entrevistas reais gravadas, sem o custo de calls em grupo de mentorias de R$ 5.000+.</p>
               </div>
             </div>
 
@@ -986,7 +998,7 @@
   <!-- Footer -->
   <footer class="py-12 border-t border-slate-800 bg-slate-950" role="contentinfo">
     <div class="container mx-auto px-6 text-center">
-      <p data-i18n="footer-rights" class="text-slate-400 mb-4">&copy; 2025 SIMPLE SOFTWARE LTDA. Todos os direitos reservados.
+      <p data-i18n="footer-rights" class="text-slate-400 mb-4">&copy; 2026 SIMPLE SOFTWARE LTDA. Todos os direitos reservados.
       </p>
       <div class="flex flex-wrap justify-center gap-6 mb-4">
         <button id="open-terms" data-i18n="footer-terms"
@@ -1255,7 +1267,8 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=2.4" defer ></script>
+  <script src="js/main.js?v=2.5" defer ></script>
+  <script src="/js/posthog-events.js" defer></script>
   <script
     src="https://capture.robsoncassiano.software/embed.js?v=3"
     data-site="treinamento"
