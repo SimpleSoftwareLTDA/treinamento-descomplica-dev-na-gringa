@@ -13,6 +13,59 @@
     }
   };
 
+  const ADS_STORAGE_KEY = 'dng_ads_params';
+  const ADS_TRACKED_KEYS = ['gclid', 'wbraid', 'gbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+  const readStoredAdsParams = () => {
+    try {
+      const raw = window.sessionStorage.getItem(ADS_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  };
+
+  const getAdsParams = () => {
+    const incoming = new URLSearchParams(window.location.search);
+    const stored = readStoredAdsParams();
+    let changed = false;
+    ADS_TRACKED_KEYS.forEach((key) => {
+      const val = incoming.get(key);
+      if (val) {
+        stored[key] = val;
+        changed = true;
+      }
+    });
+    if (changed) {
+      try {
+        window.sessionStorage.setItem(ADS_STORAGE_KEY, JSON.stringify(stored));
+      } catch (_) {}
+    }
+    return stored;
+  };
+
+  const applyAdsParamsToLink = (link, params = getAdsParams()) => {
+    const entries = Object.entries(params).filter(([, val]) => Boolean(val));
+    if (entries.length === 0) return;
+    try {
+      const url = new URL(link.href, window.location.href);
+      entries.forEach(([key, val]) => {
+        if (!url.searchParams.has(key)) url.searchParams.set(key, val);
+      });
+      link.href = url.toString();
+    } catch (_) {}
+  };
+
+  const forwardAdsParamsToCheckout = () => {
+    const params = getAdsParams();
+    document.querySelectorAll('a[href*="descomplica-dev-na-gringa-checkout"]').forEach((link) => {
+      applyAdsParamsToLink(link, params);
+    });
+  };
+
+  forwardAdsParamsToCheckout();
+
   window.addEventListener('rc:subscribed', () => log('info', 'newsletter subscription confirmed'));
 
   document.addEventListener('click', (event) => {
@@ -20,6 +73,7 @@
     if (link) {
       const href = link.getAttribute('href');
       if (href.includes('descomplica-dev-na-gringa-checkout')) {
+        applyAdsParamsToLink(link);
         log('info', 'checkout link clicked', { destination: 'checkout' });
       }
       if (href.includes('/notebook/')) {

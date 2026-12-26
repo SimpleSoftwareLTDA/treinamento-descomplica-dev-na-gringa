@@ -568,19 +568,39 @@ const trackEvent = (eventName, eventParams = {}) => {
 };
 
 const forwardAdsParamsToCheckout = () => {
-  const incoming = new URLSearchParams(window.location.search);
+  const storageKey = 'dng_ads_params';
   const trackedKeys = ['gclid', 'wbraid', 'gbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-  const toForward = new URLSearchParams();
+  const incoming = new URLSearchParams(window.location.search);
+  let stored = {};
+  try {
+    const raw = window.sessionStorage.getItem(storageKey);
+    const parsed = raw ? JSON.parse(raw) : {};
+    if (parsed && typeof parsed === 'object') stored = parsed;
+  } catch (_) {}
+
+  let changed = false;
   trackedKeys.forEach((key) => {
     const val = incoming.get(key);
-    if (val) toForward.set(key, val);
+    if (val) {
+      stored[key] = val;
+      changed = true;
+    }
   });
-  if ([...toForward.keys()].length === 0) return;
+  if (changed) {
+    try {
+      window.sessionStorage.setItem(storageKey, JSON.stringify(stored));
+    } catch (_) {}
+  }
+
+  const entries = trackedKeys
+    .filter((key) => Boolean(stored[key]))
+    .map((key) => [key, stored[key]]);
+  if (entries.length === 0) return;
 
   document.querySelectorAll('a[href*="descomplica-dev-na-gringa-checkout"]').forEach((link) => {
     try {
-      const url = new URL(link.href);
-      toForward.forEach((val, key) => {
+      const url = new URL(link.href, window.location.href);
+      entries.forEach(([key, val]) => {
         if (!url.searchParams.has(key)) url.searchParams.set(key, val);
       });
       link.href = url.toString();
