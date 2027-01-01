@@ -4,9 +4,10 @@
   "scripts": {
     "build:css": "bunx tailwindcss@3.4.17 -i css/input.css -o css/output.css -c tailwind.config.cjs --minify",
     "build:js": "bun build js/main.src.js --minify --outfile js/main.js",
-    "build": "bun run build:css && bun run build:js",
+    "build:site": "rm -rf dist && mkdir dist && cp -R *.html index.md index-en.md llms.txt llms-en.txt robots.txt sitemap.xml site.webmanifest _headers _routes.json .well-known css js img en dist/",
+    "build": "bun run build:css && bun run build:js && bun run build:site",
     "dev": "bunx tailwindcss@3.4.17 -i css/input.css -o css/output.css -c tailwind.config.cjs --watch",
-    "start": "bun run build && bun server.ts",
+    "start": "bun run preview",
     "preview": "bun run build && bunx wrangler pages dev",
     "deploy": "bun run build && bunx wrangler pages deploy --branch master",
     "deploy:preview": "bun run build && bunx wrangler pages deploy"

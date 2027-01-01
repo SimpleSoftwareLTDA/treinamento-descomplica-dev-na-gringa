@@ -56,7 +56,7 @@ Acesse gratuitamente o **Global DEV Playbook**, uma inteligência artificial int
    bun install
    ```
 
-3. Compile o CSS e o JS:
+3. Compile o CSS e o JS e monte a `dist/`, a única pasta que vai ao ar:
    ```bash
    bun run build
    ```
@@ -66,7 +66,9 @@ Acesse gratuitamente o **Global DEV Playbook**, uma inteligência artificial int
    bun run preview
    ```
 
-   `bun run start` ainda funciona para servir os arquivos com Bun puro, mas sem os headers de `_headers` e sem as Functions.
+   O preview serve a `dist/`: depois de editar um arquivo, rode `bun run build` de novo. `bun run start` é um atalho para o preview.
+
+   Páginas `.html` novas na raiz entram na `dist/` sozinhas. Qualquer outro arquivo público na raiz precisa ser incluído no script `build:site` do `package.json`.
 
 ---
 
