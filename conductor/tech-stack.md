@@ -7,8 +7,8 @@
 
 ## Development & Tooling
 - **Bun:** Primary JavaScript/TypeScript runtime, package manager, and task runner.
-    - `bun run build`: Compiles Tailwind CSS (`css/input.css` -> `css/output.css`).
-    - `bun run start` / `bun run dev`: Local static server for development.
+    - `bun run build`: Compiles Tailwind CSS and JS, then assembles `dist/`, the only folder that is published.
+    - `bun run start`: Local preview of `dist/` with the Cloudflare runtime.
 
 ## Infrastructure & Edge
 - **Cloudflare Pages:** Global static asset hosting and CDN caching.

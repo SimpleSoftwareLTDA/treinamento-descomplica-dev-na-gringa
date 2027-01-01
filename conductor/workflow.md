@@ -157,17 +157,17 @@ bun install
 
 ### Daily Development
 ```bash
-# Compile Tailwind CSS styles
+# Compile CSS and JS, then assemble dist/ (the only folder that is published)
 bun run build
 
-# Start local web server
+# Start local preview (localhost only)
 bun run start
 ```
 
 ### Deploy (Cloudflare Pages / Workers)
 ```bash
 # Cloudflare Pages / Workers deployment
-bunx wrangler pages deploy .
+bun run deploy
 ```
 
 
